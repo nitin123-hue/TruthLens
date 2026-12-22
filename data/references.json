@@ -1,0 +1,93 @@
+[
+  {
+    "title": "Chandrayaan-3 mission report",
+    "publisher": "ISRO",
+    "url": "https://www.isro.gov.in/media_isro/pdf/Monthly_summary/MonthlySummary_August2023Eng.pdf#page=1",
+    "summary": "ISRO records that Vikram touched down on the Moon on 23 August 2023. Pragyan then rolled onto the lunar surface.",
+    "claims": {
+      "India's Chandrayaan-3 landed on the Moon in August 2023.": "True",
+      "Chandrayaan-3 landed on the Moon on August 23, 2023.": "True",
+      "Chandrayaan-3 landed on Mars.": "False",
+      "Chandrayaan-3 landed on the Moon in 2024.": "False",
+      "Chandrayaan-3 landed on the Moon, but its rover never left the lander.": "Partially true"
+    }
+  },
+  {
+    "title": "Mars facts and atmosphere",
+    "publisher": "NASA",
+    "url": "https://science.nasa.gov/mars/facts/",
+    "summary": "The Martian atmosphere is very thin and mostly carbon dioxide. It does not supply enough oxygen for people to breathe unaided.",
+    "claims": {
+      "Humans can breathe on Mars without oxygen equipment.": "False",
+      "NASA has confirmed that humans can breathe normally on Mars without oxygen equipment.": "False",
+      "Humans can breathe on Mars.": "False",
+      "Mars has a thin atmosphere made mostly of carbon dioxide.": "True"
+    }
+  },
+  {
+    "title": "2024 men's T20 World Cup final scorecard",
+    "publisher": "BCCI",
+    "url": "https://www.bcci.tv/matches/0aaa903c-1b4e-4647-b739-bdfa695798f4/south-africa-vs-india/scorecard",
+    "summary": "India scored 176 runs to South Africa's 169 in the final on 29 June 2024. The winning margin was seven runs.",
+    "claims": {
+      "India won the 2024 men's T20 World Cup by seven runs.": "True",
+      "India won the 2024 T20 World Cup.": "True",
+      "South Africa won the 2024 men's T20 World Cup.": "False",
+      "India won the 2024 men's T20 World Cup by 10 runs.": "Partially true"
+    }
+  },
+  {
+    "title": "The Nobel Prize in Physics 2024",
+    "publisher": "Royal Swedish Academy of Sciences",
+    "url": "https://www.nobelprize.org/uploads/2024/11/press-physicsprize2024-2.pdf",
+    "summary": "John Hopfield shared the prize with Geoffrey Hinton for work that helped establish machine learning using artificial neural networks.",
+    "claims": {
+      "Geoffrey Hinton was the sole winner of the 2024 Nobel Prize in Physics.": "False",
+      "John Hopfield and Geoffrey Hinton shared the 2024 Nobel Prize in Physics.": "True"
+    }
+  },
+  {
+    "title": "Planets in our solar system",
+    "publisher": "NASA",
+    "url": "https://science.nasa.gov/solar-system/planets/",
+    "summary": "There are eight planets under the 2006 classification. Pluto is a dwarf planet, so counting it as the ninth planet uses an outdated definition.",
+    "claims": {
+      "There are eight planets in our solar system.": "True",
+      "There are nine planets in our solar system.": "False",
+      "Pluto is a dwarf planet.": "True",
+      "Pluto is still the ninth planet in our solar system.": "Misleading"
+    }
+  },
+  {
+    "title": "Moon phases and sunlight",
+    "publisher": "NASA",
+    "url": "https://science.nasa.gov/moon/top-moon-questions/",
+    "summary": "Both sides of the Moon receive sunlight. As the Moon orbits Earth we see changing portions of its illuminated half. Earth's shadow is involved during a lunar eclipse.",
+    "claims": {
+      "The far side of the Moon never receives sunlight.": "False",
+      "The Moon has a permanent dark side.": "False",
+      "The Moon reflects sunlight.": "True",
+      "Earth's shadow causes the regular phases of the Moon.": "False"
+    }
+  },
+  {
+    "title": "UN membership records for India",
+    "publisher": "United Nations",
+    "url": "https://research.un.org/en/unmembers/currentmembers",
+    "summary": "India signed the UN Charter in June 1945 and ratified it that October. The UN lists India as a founding member.",
+    "claims": {
+      "India was a founding member of the United Nations.": "True",
+      "India joined the United Nations in 1950.": "False"
+    }
+  },
+  {
+    "title": "The Paris Games of 1900 and 1924",
+    "publisher": "International Olympic Committee",
+    "url": "https://stillmed.olympics.com/media/Documents/Olympic-Games/Paris-2024/2024-Factsheet-Paris-1900-and-1924.pdf",
+    "summary": "Paris had already hosted the Summer Games in 1900 and 1924, a century before the 2024 edition.",
+    "claims": {
+      "Paris hosted the Olympics for the first time in 2024.": "False",
+      "Paris hosted the Summer Olympics in 1924.": "True"
+    }
+  }
+]

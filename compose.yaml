@@ -1,0 +1,14 @@
+services:
+  truthlens:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      FACT_CHECK_API_KEY: ${FACT_CHECK_API_KEY:-}
+      TAVILY_API_KEY: ${TAVILY_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash}
+    volumes:
+      - history:/srv/truthlens/instance
+volumes:
+  history:
