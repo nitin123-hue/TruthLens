@@ -49,6 +49,8 @@ def records(feed):
 
 def build(path):
     feed = json.loads(path.read_bytes())
+    DB.parent.mkdir(parents=True, exist_ok=True)
+    BUNDLE.parent.mkdir(parents=True, exist_ok=True)
     tmp = DB.with_suffix(".tmp")
     tmp.unlink(missing_ok=True)
     c = sqlite3.connect(tmp)

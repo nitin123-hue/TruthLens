@@ -4,9 +4,11 @@
 
 [Run locally](#run-locally) · [Model results](#machine-learning-results) · [Training pipeline](scripts/train.py) · [Evidence search](app/evidence.py) · [Interface](web/src) · [Tests](tests/test_project.py)
 
-I built TruthLens to answer two different questions about a news story. **What evidence supports the claim?** The app searches 88,666 published fact-check records and a small set of attributed references. **What does the writing resemble?** A linear SVM highlights the words and phrases that influenced its prediction. The factual verdict comes from the evidence alone.
+I built TruthLens to answer two different questions about a news story. **What evidence supports the claim?** The app checks attributed references and can search a local archive of published reviews. **What does the writing resemble?** A linear SVM highlights the words and phrases that influenced its prediction. The factual verdict comes from the evidence alone.
 
 ![TruthLens analyzer with text, URL and CSV input, an offline archive and example claims](docs/analyzer.png)
+
+*The screenshot shows the app with 88,666 fact-check records indexed. The [optional archive setup](#build-the-fact-check-archive) downloads the latest feed, so your count may differ.*
 
 ## One claim, three outcomes
 
@@ -36,7 +38,7 @@ git clone https://github.com/nitin123-hue/TruthLens.git
 cd TruthLens
 ```
 
-The trained model, offline archive and built React interface are included. Local analysis needs no API keys.
+The trained model, 27 example claims and built React interface are included. Try the demo without API keys or an archive download. To search published reviews, build the optional index below.
 
 ### Windows launcher
 
@@ -70,10 +72,30 @@ python run.py
 
 If pip cannot find requirements.txt, check that the terminal is in the folder containing run.py. If port 8000 is busy, set `$env:PORT="8001"` in PowerShell before launching. For the standard port, the [FastAPI documentation](http://127.0.0.1:8000/docs) lets you test requests.
 
+## Build the fact-check archive
+
+The GitHub repository excludes the prebuilt review database. You can still analyze writing style and check the included reference examples. The archive search starts empty.
+
+To enable it, stop the app and run the [index builder](scripts/reviews.py) from the project root after installing the dependencies. It downloads about 200 MB from the public Data Commons feed and requires SQLite FTS5.
+
+**Windows PowerShell**
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.reviews
+```
+
+**macOS or Linux** with the virtual environment active
+
+```bash
+python -m scripts.reviews
+```
+
+Wait for the indexed record count, then restart the app. The builder creates `instance/reviews.sqlite3` and a compressed local snapshot in `data/`. For Docker, build the index on the host before building the image.
+
 ## Explore the workspace
 
 1. Select **Science** under the analyzer, then **Analyze now**. The reference explains why people cannot breathe unaided on Mars. Inspect the separate writing-style prediction.
-2. Open **Fact-check archive** and search for **Chandrayaan**. Pick a publisher's review, load it in the analyzer and follow its original link. Check the date and media context. The archive includes several languages. The classifier was trained on English articles.
+2. After building the index, open **Fact-check archive** and search for **Chandrayaan**. Pick a publisher's review, load it in the analyzer and follow its original link. Check the date and media context. The archive includes several languages. The classifier was trained on English articles.
 3. Change a date or add a negation. A similar story is a lead, so the app may return **Insufficient evidence**. Open the linked review to check what the publisher actually assessed.
 4. Upload [sample.csv](data/sample.csv) under **Bulk CSV**, export the results, open any report and choose **Save PDF**. Batch processing stays local. Supply a UTF-8 CSV containing a text column and an optional claim column, up to 100 rows and 1 MB.
 5. Inspect **History**, **Analytics** and **Model performance**. Changing the classifier in the confusion matrix changes the displayed evaluation only.
@@ -84,7 +106,7 @@ If pip cannot find requirements.txt, check that the terminal is in the folder co
 | --- | --- |
 | Article reader | Parses a public HTTP or HTTPS page with Beautiful Soup. Review the extracted text before analysis. A login, bot protection, private address, corporate proxy, JavaScript-only site or page above 2 MB can prevent extraction. Paste text instead. |
 | Claim selection | Verifies one statement. Edit it for longer stories. By default the app uses the first line or sentence, capped at 400 characters. Abbreviations can lead to a poor default. |
-| Evidence search | Uses 27 attributed reference examples and 88,666 published ClaimReview records in a local SQLite index. The snapshot was built on 22 December 2026. Records can refer to the same claim and include different languages. |
+| Evidence search | Uses 27 attributed reference examples and an optional SQLite index. The demo snapshot contained 88,666 published ClaimReview records on 22 December 2026. Records can refer to the same claim and include different languages. |
 | Matching | Trims whitespace, case and limited punctuation. Only exact matches with supported labels receive a direct rating. Related matches are ranked by text similarity. Disagreement between supported matching ratings yields an unresolved verdict. |
 | Optional live analysis | Retrieves additional excerpts and published ratings. Gemini can assess an unresolved claim from retrieved text. The backend checks that each cited quote occurs in its specified excerpt. That check cannot guarantee the interpretation is correct. |
 | ML classifier | Uses the entire submitted text, up to 30,000 characters. Shows a calibrated class score and the largest signed TF-IDF contributions. A high score indicates resemblance to a training class. It never determines the evidence verdict. |
@@ -147,7 +169,7 @@ python -m scripts.verify_model
 
 Training is optional and replaces models/classifier.npz and models/metrics.json. Stop the app first. Omit --with-liar from both commands to skip the research-only benchmark. If the download host requires sign-in, obtain the [Kaggle archive](https://www.kaggle.com/datasets/saurabhshahane/fake-news-classification) and save it as data/raw/welfake.zip with WELFake_Dataset.csv at its root. The automated download checks the expected archive digest. Retraining needs several GB of free memory. Only run verify_model against the Joblib file you just produced locally. The app loads numeric model data with pickle disabled.
 
-Run `python -m scripts.reviews` with the server stopped to rebuild the offline archive from the latest Data Commons feed. This downloads about 200 MB and needs SQLite FTS5. The record count will change. If the archive is present but FTS5 is unavailable at runtime, a substring search is used. The initial snapshot is bundled as data/reviews.sqlite3.gz and unpacked under instance on startup.
+Run `python -m scripts.reviews` with the server stopped to rebuild the offline archive from the latest Data Commons feed. This downloads about 200 MB and needs SQLite FTS5. The record count will change. If the archive is present but FTS5 is unavailable at runtime, a substring search is used. The archive integration test runs when a local snapshot exists. The other tests work without a download.
 
 The user interface is already built. For frontend changes, run the backend with `python -m uvicorn app.main:app --reload`. In a second terminal run the following with Node.js 22.
 
@@ -169,5 +191,5 @@ This is a local portfolio app. Before hosting for other users, enforce HTTPS and
 
 - Pawan Kumar Verma, Prateek Agrawal and Radu Prodan, [WELFake](https://doi.org/10.5281/zenodo.4561253), 2021, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The training mirror uses 1 for fake and 0 for real. The training code flips this convention internally. ISOT was explored separately and excluded from the final merge because its headlines overlap extensively with WELFake.
 - William Yang Wang, [LIAR](https://aclanthology.org/P17-2067/), ACL 2017. Research-only external evaluation. Raw statements are excluded from the distribution.
-- [Data Commons Fact Check Markup Tool feed](https://datacommons.org/factcheck/download), compilation licensed under [CC BY](https://creativecommons.org/licenses/by/4.0/). The included index selects claim and rating metadata, publisher, date and review URL, removes duplicate claim-URL pairs and omits article bodies. Individual publishers retain their rights. The interface links to original reviews.
+- [Data Commons Fact Check Markup Tool feed](https://datacommons.org/factcheck/download), compilation licensed under [CC BY](https://creativecommons.org/licenses/by/4.0/). The index builder selects claim and rating metadata, publisher, date and review URL, removes duplicate claim-URL pairs and omits article bodies. Individual publishers retain their rights. The interface links to original reviews.
 - [Reference examples](data/references.json) include original summaries with links to ISRO, NASA, BCCI, the United Nations, the Nobel Prize and the International Olympic Committee. Frontend notices are in [docs/licenses](docs/licenses).

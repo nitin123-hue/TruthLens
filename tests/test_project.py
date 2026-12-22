@@ -40,6 +40,36 @@ def test_examples_and_negation():
     )
 
 
+def test_archive_builder(tmp_path, monkeypatch):
+    from scripts import reviews
+
+    database = tmp_path / "instance" / "reviews.sqlite3"
+    bundle = tmp_path / "data" / "reviews.sqlite3.gz"
+    for module in (reviews, archive):
+        monkeypatch.setattr(module, "DB", database)
+        monkeypatch.setattr(module, "BUNDLE", bundle)
+    assert archive.stats()["total"] == 0
+    assert archive.search("example") == []
+    records = [
+        {"item": [{
+            "@type": "ClaimReview",
+            "url": f"https://example.org/{i}",
+            "claimReviewed": f"Example statement number {i}",
+            "reviewRating": {"alternateName": "False"},
+        }]}
+        for i in range(1000)
+    ]
+    feed = tmp_path / "feed.json"
+    feed.write_text(json.dumps({"dateModified": "2026-12-22", "dataFeedElement": records}))
+    reviews.build(feed)
+    assert archive.stats()["total"] == 1000
+    database.unlink()
+    archive.unpack()
+    match = archive.search("Example statement number 34")[0]
+    assert match["exact"] and match["url"] == "https://example.org/34"
+
+
+@pytest.mark.skipif(not archive.BUNDLE.exists(), reason="Run python -m scripts.reviews for the full archive test")
 def test_archive():
     assert archive.stats()["total"] > 80000
     rows = archive.search("Chandrayaan")

@@ -13,3 +13,5 @@ instance/
 *.log
 *.tmp
 .DS_Store
+data/reviews.sqlite3.gz
+models/training.joblib
